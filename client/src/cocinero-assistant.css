@@ -1,0 +1,1111 @@
+.cocinero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.cocinero-chat-card {
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.cocinero-chat-card {
+  display: grid;
+  min-height: 570px;
+  grid-template-rows: auto minmax(180px, 1fr) auto auto;
+  overflow: hidden;
+}
+
+.cocinero-chat-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 21px 23px;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 2% 20%, rgba(84, 177, 142, .16), transparent 36%),
+    linear-gradient(125deg, rgba(20, 67, 80, .96), rgba(31, 99, 99, .94));
+  color: #f5fbf8;
+}
+
+.cocinero-avatar {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 17px;
+  background: rgba(255,255,255,.1);
+}
+
+.cocinero-avatar svg {
+  width: 39px;
+  fill: #f6f7ed;
+  stroke: #174b5d;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.8;
+}
+
+.cocinero-avatar .cocinero-avatar-accent {
+  fill: none;
+  stroke: #d3a73e;
+  stroke-width: 3;
+}
+
+.cocinero-chat-heading h2 {
+  margin: 4px 0;
+  color: inherit;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.cocinero-chat-heading p {
+  margin: 0;
+  color: rgba(245,251,248,.8);
+  font-size: .9rem;
+}
+
+.cocinero-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d9f3df;
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.cocinero-live-label > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #81dfa0;
+  box-shadow: 0 0 0 4px rgba(129,223,160,.13);
+}
+
+.cocinero-heading-icon {
+  margin-left: auto;
+  color: #e6cb81;
+}
+
+.cocinero-message-list {
+  display: flex;
+  min-height: 225px;
+  max-height: 470px;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.cocinero-message {
+  width: fit-content;
+  max-width: min(86%, 680px);
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 15px 15px 15px 5px;
+  background: var(--surface-elevated);
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.cocinero-message.user {
+  align-self: flex-end;
+  border-color: rgba(29,123,91,.3);
+  border-radius: 15px 15px 5px 15px;
+  background: rgba(29,123,91,.12);
+}
+
+.cocinero-message-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.cocinero-message p {
+  margin: 0;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.cocinero-typing {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .88rem;
+}
+
+.cocinero-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 22px 14px;
+}
+
+.cocinero-suggestions button {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cocinero-suggestions button:hover:not(:disabled) {
+  border-color: var(--accent-secondary);
+  background: var(--accent-soft);
+}
+
+.cocinero-suggestions button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.cocinero-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 13px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.cocinero-model-toggle {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.cocinero-model-toggle input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--accent-primary);
+}
+
+.cocinero-composer input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.cocinero-composer button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 13px;
+  background: var(--accent-primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.cocinero-composer button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.cocinero-tool-call {
+  display: grid;
+  gap: 3px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 0 9px 9px 0;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: .76rem;
+}
+
+.cocinero-tool-call strong {
+  color: var(--accent-primary);
+}
+
+.cocinero-tool-call.denied {
+  border-left-color: #b15a46;
+}
+
+.cocinero-tool-call.denied strong,
+.cocinero-report-error {
+  color: #a53d2d;
+}
+
+.cocinero-action-proposal {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--accent-secondary);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+}
+
+.cocinero-action-proposal > strong {
+  color: var(--text-strong);
+  font-size: .85rem;
+}
+
+.cocinero-action-proposal pre {
+  max-height: 180px;
+  overflow: auto;
+  margin: 0;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: .78rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cocinero-action-proposal > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cocinero-action-proposal button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent-primary);
+  color: #fff;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cocinero-action-proposal button.secondary {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-strong);
+}
+
+.cocinero-action-proposal button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.cocinero-tools-card {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.cocinero-tools-heading h2 {
+  margin: 5px 0;
+  color: var(--text-strong);
+  font-size: 1.12rem;
+}
+
+.cocinero-tools-heading p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cocinero-tools-eyebrow {
+  color: var(--accent-primary);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.cocinero-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cocinero-report-actions button,
+.cocinero-report-result button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--accent-primary);
+  border-radius: 12px;
+  background: var(--accent-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cocinero-report-actions button.secondary {
+  border-color: var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-strong);
+}
+
+.cocinero-report-actions button:disabled,
+.cocinero-report-result button:disabled {
+  cursor: wait;
+  opacity: .58;
+}
+
+.cocinero-report-actions button:focus-visible,
+.cocinero-report-result button:focus-visible {
+  outline: 3px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+.cocinero-report-error {
+  margin: 0;
+}
+
+.cocinero-report-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+}
+
+.cocinero-report-result > div {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+
+.cocinero-report-result strong {
+  color: var(--text-strong);
+  font-size: .9rem;
+}
+
+.cocinero-report-result code {
+  color: var(--text-strong);
+  font-size: .74rem;
+}
+
+@media (max-width: 850px) {
+  .cocinero-layout {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .cocinero-chat-card {
+    min-height: 520px;
+  }
+
+  .cocinero-chat-heading {
+    gap: 11px;
+    padding: 16px;
+  }
+
+  .cocinero-avatar {
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+  }
+
+  .cocinero-avatar svg {
+    width: 32px;
+  }
+
+  .cocinero-message-list {
+    padding: 16px;
+  }
+
+  .cocinero-message {
+    max-width: 94%;
+  }
+
+  .cocinero-suggestions {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .cocinero-tools-card {
+    padding: 16px;
+  }
+
+  .cocinero-report-actions,
+  .cocinero-report-actions button,
+  .cocinero-report-result button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cocinero-page *,
+  .cocinero-page *::before,
+  .cocinero-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.cocinero-page {
+  --cocinero-night: #081412;
+  --cocinero-panel: #10211e;
+  --cocinero-panel-raised: #172d28;
+  --cocinero-jade: #54d6a0;
+  --cocinero-jade-bright: #9fffd1;
+  --cocinero-chrome: #c7d9d2;
+  --cocinero-muted: #a4bbb2;
+  --cocinero-line: rgba(195, 225, 213, .17);
+}
+
+.cocinero-chat-card,
+.cocinero-tools-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(198, 226, 215, .28);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(28, 63, 54, .96), rgba(11, 25, 23, .99) 44%, rgba(12, 31, 28, .99));
+  box-shadow:
+    0 28px 68px rgba(2, 15, 13, .34),
+    0 4px 12px rgba(3, 18, 15, .26),
+    inset 0 1px 0 rgba(244, 255, 249, .23),
+    inset 0 -1px 0 rgba(94, 213, 163, .12);
+  color: #eefbf4;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.cocinero-chat-card::before,
+.cocinero-tools-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 4% 0%, rgba(74, 221, 159, .16), transparent 34%),
+    radial-gradient(ellipse at 93% 100%, rgba(110, 178, 165, .1), transparent 38%),
+    linear-gradient(118deg, transparent 38%, rgba(226, 255, 243, .025) 49%, transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+
+.cocinero-chat-card {
+  min-height: 610px;
+  grid-template-rows: auto minmax(240px, 1fr) auto auto;
+  border-color: rgba(205, 235, 222, .38);
+  border-radius: 26px;
+}
+
+.cocinero-chat-heading {
+  position: relative;
+  min-height: 126px;
+  gap: 20px;
+  padding: 22px 28px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(206, 236, 222, .22);
+  background:
+    radial-gradient(ellipse at 12% -25%, rgba(111, 240, 178, .26), transparent 50%),
+    linear-gradient(112deg, #17392f 0%, #163b36 47%, #102927 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 12px 30px rgba(4,17,14,.2);
+}
+
+.cocinero-chat-heading::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 43%;
+  height: 100%;
+  background: linear-gradient(106deg, transparent, rgba(226, 255, 243, .045), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.cocinero-avatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 88px;
+  height: 88px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 25px;
+  background:
+    linear-gradient(145deg, rgba(14, 54, 43, .96), rgba(9, 29, 27, .98)) padding-box,
+    linear-gradient(145deg, #f1fff8 0%, #80b09b 18%, #d7eee3 35%, #4f7668 67%, #c7ebd8 100%) border-box;
+  box-shadow:
+    0 14px 27px rgba(1, 15, 12, .43),
+    inset 0 1px 0 rgba(255,255,255,.46),
+    inset 0 -8px 18px rgba(3, 21, 17, .45),
+    0 0 26px rgba(86, 220, 159, .13);
+  transform: perspective(420px) rotateY(-7deg) rotateX(3deg);
+  animation: cocinero-avatar-float 7s ease-in-out infinite;
+}
+
+.cocinero-avatar::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(223, 255, 239, .2);
+  border-radius: 20px;
+  background: linear-gradient(142deg, rgba(255,255,255,.08), transparent 45%);
+  content: "";
+  pointer-events: none;
+}
+
+.cocinero-avatar svg {
+  position: relative;
+  z-index: 1;
+  width: 76px;
+  height: 76px;
+  overflow: visible;
+  filter: drop-shadow(0 5px 5px rgba(0, 10, 7, .38));
+}
+
+.cocinero-heading-copy {
+  min-width: 0;
+}
+
+.cocinero-live-label {
+  min-height: 23px;
+  align-items: center;
+  padding: 3px 9px 3px 7px;
+  border: 1px solid rgba(161, 248, 203, .2);
+  border-radius: 999px;
+  background: rgba(1, 18, 14, .26);
+  color: #b7f6d5;
+  font-size: .66rem;
+  letter-spacing: .11em;
+}
+
+.cocinero-live-label > span {
+  width: 7px;
+  height: 7px;
+  background: #64f3ac;
+  box-shadow: 0 0 0 4px rgba(100, 243, 172, .13), 0 0 12px rgba(100, 243, 172, .6);
+}
+
+.cocinero-chat-heading h2 {
+  margin: 8px 0 4px;
+  color: #f3fff8;
+  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  font-weight: 720;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+
+.cocinero-chat-heading p {
+  color: rgba(228, 248, 237, .75);
+  font-size: .9rem;
+}
+
+.cocinero-heading-badge {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 9px 11px;
+  border: 1px solid rgba(219, 246, 232, .18);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(235, 255, 246, .1), rgba(3, 23, 18, .16));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+  color: #daf2e4;
+}
+
+.cocinero-heading-badge svg {
+  color: #c8ed9c;
+}
+
+.cocinero-heading-badge span {
+  font-size: .59rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  white-space: nowrap;
+}
+
+.cocinero-message-list {
+  position: relative;
+  gap: 15px;
+  padding: clamp(20px, 3vw, 34px);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(61, 143, 111, .09), transparent 53%),
+    linear-gradient(180deg, #0d1c19, #0a1715);
+  scrollbar-color: #426d5e #10211e;
+}
+
+.cocinero-message-list.is-empty {
+  align-items: center;
+  justify-content: center;
+  min-height: 312px;
+}
+
+.cocinero-empty-state {
+  position: relative;
+  width: min(660px, 100%);
+  padding: 30px 34px 26px;
+  overflow: hidden;
+  border: 1px solid rgba(196, 232, 214, .18);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 96% 0%, rgba(73, 204, 148, .12), transparent 43%),
+    linear-gradient(135deg, rgba(30, 58, 49, .85), rgba(17, 36, 31, .88));
+  box-shadow: inset 0 1px 0 rgba(236, 255, 245, .1), 0 18px 34px rgba(2, 14, 11, .22);
+  text-align: center;
+}
+
+.cocinero-empty-state::before,
+.cocinero-empty-state::after {
+  position: absolute;
+  top: 50%;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(147, 226, 184, .32), transparent);
+  content: "";
+}
+
+.cocinero-empty-state::before {
+  left: -58px;
+  transform: rotate(-35deg);
+}
+
+.cocinero-empty-state::after {
+  right: -58px;
+  transform: rotate(35deg);
+}
+
+.cocinero-empty-kicker {
+  color: #a6e9c5;
+  font-size: .65rem;
+  font-weight: 850;
+  letter-spacing: .17em;
+}
+
+.cocinero-empty-state h3 {
+  margin: 9px 0 8px;
+  color: #f1fff7;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  letter-spacing: -.035em;
+}
+
+.cocinero-empty-state p {
+  max-width: 470px;
+  margin: 0 auto;
+  color: #b7cbc2;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.cocinero-capability-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 21px;
+}
+
+.cocinero-capability-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(198, 232, 215, .14);
+  border-radius: 999px;
+  background: rgba(5, 23, 18, .34);
+  color: #c9ded3;
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.cocinero-capability-strip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #63dea5;
+  box-shadow: 0 0 8px rgba(99, 222, 165, .65);
+}
+
+.cocinero-message {
+  padding: 14px 17px;
+  border-color: rgba(190, 224, 206, .15);
+  border-radius: 16px 16px 16px 5px;
+  background: linear-gradient(145deg, #1a302a, #142721);
+  box-shadow: 0 9px 20px rgba(0, 10, 7, .15), inset 0 1px 0 rgba(239, 255, 246, .06);
+  color: #e8f4ec;
+}
+
+.cocinero-message.user {
+  border-color: rgba(89, 222, 159, .35);
+  background: linear-gradient(145deg, rgba(27, 119, 82, .58), rgba(15, 75, 58, .72));
+  color: #f0fff7;
+}
+
+.cocinero-message-label {
+  color: #a7d6bd;
+}
+
+.cocinero-message.user .cocinero-message-label {
+  color: #bdf4d7;
+}
+
+.cocinero-typing {
+  color: #add9c2;
+}
+
+.cocinero-suggestions {
+  gap: 9px;
+  padding: 15px 26px 18px;
+  border-top: 1px solid rgba(193, 224, 207, .1);
+  background: #0c1a17;
+}
+
+.cocinero-suggestions button {
+  min-height: 39px;
+  padding: 8px 13px;
+  border-color: rgba(178, 221, 197, .2);
+  background: linear-gradient(145deg, rgba(38, 67, 55, .82), rgba(22, 44, 36, .86));
+  box-shadow: inset 0 1px 0 rgba(234, 255, 243, .08);
+  color: #d7e9df;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.cocinero-suggestions button:hover:not(:disabled) {
+  border-color: rgba(113, 231, 173, .64);
+  background: linear-gradient(145deg, rgba(44, 96, 71, .92), rgba(25, 68, 51, .95));
+  box-shadow: 0 7px 18px rgba(3, 17, 12, .23), inset 0 1px 0 rgba(255,255,255,.11);
+  transform: translateY(-2px);
+}
+
+.cocinero-composer {
+  gap: 12px;
+  padding: 17px 22px 20px;
+  border-top: 1px solid rgba(191, 226, 207, .16);
+  background: linear-gradient(180deg, #132722, #0d1b18);
+}
+
+.cocinero-model-toggle {
+  color: #b2c9bd;
+}
+
+.cocinero-composer input {
+  min-height: 50px;
+  padding: 11px 16px;
+  border-color: rgba(190, 225, 206, .2);
+  border-radius: 14px;
+  background: #091714;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.04);
+  color: #f1fff7;
+}
+
+.cocinero-composer input::placeholder {
+  color: #82988d;
+}
+
+.cocinero-composer input:focus-visible {
+  border-color: #64dca2;
+  outline: 3px solid rgba(100, 220, 162, .19);
+  outline-offset: 1px;
+}
+
+.cocinero-composer button {
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(219, 255, 236, .35);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #63dfa6, #16855f 62%, #0c624b);
+  box-shadow: 0 7px 16px rgba(4, 20, 14, .35), inset 0 1px 0 rgba(255,255,255,.55);
+  color: #06271d;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.cocinero-composer button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.cocinero-composer button:focus-visible,
+.cocinero-suggestions button:focus-visible,
+.cocinero-action-proposal button:focus-visible,
+.cocinero-report-actions button:focus-visible,
+.cocinero-report-result button:focus-visible {
+  outline: 3px solid #a4f6c9;
+  outline-offset: 3px;
+}
+
+.cocinero-tool-call {
+  border: 1px solid rgba(143, 213, 176, .17);
+  border-left: 3px solid #65d99e;
+  border-radius: 10px;
+  background: rgba(4, 19, 14, .48);
+  color: #aec4b7;
+}
+
+.cocinero-tool-call strong {
+  color: #8de5b5;
+}
+
+.cocinero-tool-call.denied {
+  border-left-color: #ff9587;
+}
+
+.cocinero-tool-call.denied strong,
+.cocinero-report-error {
+  color: #ffb0a4;
+}
+
+.cocinero-action-proposal {
+  border-color: rgba(120, 229, 174, .38);
+  background: linear-gradient(145deg, rgba(30, 63, 48, .9), rgba(13, 34, 26, .95));
+  box-shadow: inset 0 1px 0 rgba(231, 255, 241, .1);
+}
+
+.cocinero-action-proposal > strong {
+  color: #e4fff0;
+}
+
+.cocinero-action-proposal pre {
+  border: 1px solid rgba(198, 227, 208, .15);
+  background: #091713;
+  color: #bdd9c8;
+}
+
+.cocinero-action-proposal button {
+  border: 1px solid rgba(223, 255, 237, .34);
+  background: linear-gradient(145deg, #62dfa4, #16865f 68%, #0d634a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 5px 12px rgba(2, 17, 11, .26);
+  color: #06251b;
+}
+
+.cocinero-action-proposal button.secondary {
+  border-color: rgba(195, 224, 207, .28);
+  background: rgba(6, 22, 16, .3);
+  color: #d6e9dd;
+}
+
+.cocinero-tools-card {
+  gap: 18px;
+  margin-top: 20px;
+  padding: 25px 28px;
+}
+
+.cocinero-tools-heading h2 {
+  color: #f0fff6;
+}
+
+.cocinero-tools-heading p {
+  color: #b1c6ba;
+}
+
+.cocinero-tools-eyebrow {
+  color: #8be4b4;
+}
+
+.cocinero-report-actions button,
+.cocinero-report-result button {
+  border-color: rgba(220, 255, 237, .35);
+  background: linear-gradient(145deg, #61dca0, #16845e 66%, #0d654b);
+  box-shadow: 0 7px 17px rgba(0, 13, 8, .25), inset 0 1px 0 rgba(255,255,255,.45);
+  color: #06251b;
+}
+
+.cocinero-report-actions button.secondary {
+  border-color: rgba(194, 225, 207, .25);
+  background: linear-gradient(145deg, #223f34, #142c23);
+  color: #d6e8dc;
+}
+
+.cocinero-report-result {
+  border-color: rgba(195, 229, 209, .2);
+  background: linear-gradient(145deg, #1a3027, #10241c);
+}
+
+.cocinero-report-result > div {
+  color: #b1c7ba;
+}
+
+.cocinero-report-result strong,
+.cocinero-report-result code {
+  color: #e5f6eb;
+}
+
+@keyframes cocinero-avatar-float {
+  0%, 100% { transform: perspective(420px) rotateY(-7deg) rotateX(3deg) translateY(0); }
+  50% { transform: perspective(420px) rotateY(-3deg) rotateX(1deg) translateY(-3px); }
+}
+
+@media (max-width: 650px) {
+  .cocinero-chat-card {
+    min-height: 560px;
+    border-radius: 19px;
+  }
+
+  .cocinero-chat-heading {
+    min-height: 106px;
+    gap: 13px;
+    padding: 17px 16px;
+  }
+
+  .cocinero-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+  }
+
+  .cocinero-avatar svg {
+    width: 61px;
+    height: 61px;
+  }
+
+  .cocinero-heading-badge {
+    display: none;
+  }
+
+  .cocinero-chat-heading h2 {
+    font-size: 1.17rem;
+  }
+
+  .cocinero-chat-heading p {
+    max-width: 34ch;
+    font-size: .78rem;
+  }
+
+  .cocinero-live-label {
+    font-size: .57rem;
+    letter-spacing: .07em;
+  }
+
+  .cocinero-message-list.is-empty {
+    min-height: 290px;
+  }
+
+  .cocinero-empty-state {
+    padding: 24px 18px 20px;
+  }
+
+  .cocinero-capability-strip {
+    gap: 6px;
+  }
+
+  .cocinero-capability-strip span {
+    padding: 6px 8px;
+    font-size: .65rem;
+  }
+
+  .cocinero-suggestions {
+    padding: 13px 15px 15px;
+  }
+
+  .cocinero-composer {
+    padding: 14px;
+  }
+
+  .cocinero-tools-card {
+    padding: 19px 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .cocinero-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+  }
+
+  .cocinero-avatar svg {
+    width: 53px;
+    height: 53px;
+  }
+
+  .cocinero-chat-heading {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .cocinero-live-label {
+    padding-inline: 6px;
+    font-size: .52rem;
+  }
+}
+
+body[data-high-contrast="true"] .cocinero-chat-card,
+body[data-high-contrast="true"] .cocinero-tools-card {
+  border: 2px solid #101a14 !important;
+  background: #fff !important;
+  color: #101a14 !important;
+  box-shadow: none !important;
+}
+
+body[data-high-contrast="true"] .cocinero-chat-card::before,
+body[data-high-contrast="true"] .cocinero-tools-card::before {
+  display: none !important;
+}
+
+body[data-high-contrast="true"] .cocinero-chat-heading,
+body[data-high-contrast="true"] .cocinero-message-list,
+body[data-high-contrast="true"] .cocinero-composer,
+body[data-high-contrast="true"] .cocinero-empty-state,
+body[data-high-contrast="true"] .cocinero-message,
+body[data-high-contrast="true"] .cocinero-action-proposal,
+body[data-high-contrast="true"] .cocinero-tools-card,
+body[data-high-contrast="true"] .cocinero-report-result {
+  border-color: #111 !important;
+  background: #fff !important;
+  color: #111 !important;
+  box-shadow: none !important;
+}
+
+body[data-high-contrast="true"] .cocinero-page :where(h2, h3, p, span, strong, small, label, .cocinero-live-label, .cocinero-message-label, .cocinero-tools-eyebrow, .cocinero-empty-kicker, .cocinero-report-result code) {
+  color: #111 !important;
+}
+
+body[data-high-contrast="true"] .cocinero-page :where(input, button, pre) {
+  border: 2px solid #111 !important;
+  background: #fff !important;
+  color: #111 !important;
+}
+
+body[data-high-contrast="true"] .cocinero-page :where(.cocinero-avatar, .cocinero-capability-strip, .cocinero-heading-badge) {
+  filter: grayscale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cocinero-avatar {
+    animation: none !important;
+    transform: none !important;
+  }
+}

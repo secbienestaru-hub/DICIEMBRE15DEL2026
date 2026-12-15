@@ -1,0 +1,150 @@
+.digital-agent-metrics,
+.digital-agent-identities {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.digital-agent-identities .overview-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.digital-agent-identities .overview-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.digital-agent-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.digital-agent-reason {
+  margin: 14px 0 18px;
+}
+
+.digital-delegations {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.digital-delegations-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.digital-delegations-heading h3,
+.digital-delegations-heading p {
+  margin: 0;
+}
+
+.digital-delegations-heading p {
+  margin-top: 5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.digital-delegation-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-elevated);
+}
+
+.digital-delegation-form .field-control {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.digital-delegation-form :where(input, select) {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.digital-delegation-expiry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.digital-delegation-expiry > svg {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.digital-delegation-expiry input {
+  padding-left: 34px;
+}
+
+.digital-delegation-form .primary-button {
+  min-height: 42px;
+}
+
+.digital-delegation-list {
+  display: grid;
+  gap: 9px;
+}
+
+.digital-delegation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+}
+
+.digital-delegation-item > div {
+  min-width: 0;
+}
+
+.digital-delegation-item strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.digital-delegation-item p,
+.digital-delegation-item small {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.digital-delegation-item p {
+  font-size: .85rem;
+}
+
+.digital-delegation-readonly,
+.digital-delegation-revoke-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .88rem;
+}
+
+@media (max-width: 560px) {
+  .digital-delegation-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
