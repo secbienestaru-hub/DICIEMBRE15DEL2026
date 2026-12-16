@@ -53,6 +53,9 @@ services:
       TOTP_ENCRYPTION_SECRET: ${TOTP_ENCRYPTION_SECRET:?Falta TOTP_ENCRYPTION_SECRET}
       DEMO_MODE: "false"
       DEMO_GUEST_MODE: "false"
+      COCINEROIA_LLM_ENABLED: "false"
+      FISERV_ENABLED: "false"
+      ULTIX_DEFENSA: ${ULTIX_DEFENSA:-false}
     healthcheck:
       disable: true
     depends_on:
