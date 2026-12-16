@@ -80,6 +80,7 @@ services:
       - traefik.http.middlewares.comedor-root-redirect.redirectregex.regex=^https://([^/]+)/?$$
       - traefik.http.middlewares.comedor-root-redirect.redirectregex.replacement=https://$${1}/comedor/
       - traefik.http.middlewares.comedor-root-redirect.redirectregex.permanent=true
+      - traefik.http.routers.comedor-root.service=noop@internal
     depends_on:
       comedor-db:
         condition: service_healthy
