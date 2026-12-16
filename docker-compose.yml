@@ -1,5 +1,6 @@
 # Despliegue en Dokploy: ver docs/despliegue-dokploy.md.
-# El dominio se configura en la pestaña Domains, servicio "app", puerto 4000.
+# El dominio se configura en la pestaña Domains, servicio "app", puerto 4000,
+# path /comedor con Strip Path activado.
 # No se publican puertos en el host: Traefik llega a la app por la red de Dokploy.
 
 services:
@@ -66,6 +67,16 @@ services:
     environment: *app_env
     expose:
       - "4000"
+    # Redirige la raíz del dominio a /comedor/. La ruta /comedor la configura
+    # Dokploy desde Domains; esto solo agrega la redirección de "/".
+    labels:
+      - traefik.http.routers.comedor-root.rule=Host(`dev-comedor.unca.edu.ar`) && Path(`/`)
+      - traefik.http.routers.comedor-root.entrypoints=websecure
+      - traefik.http.routers.comedor-root.tls.certresolver=letsencrypt
+      - traefik.http.routers.comedor-root.middlewares=comedor-root-redirect
+      - traefik.http.middlewares.comedor-root-redirect.redirectregex.regex=^https://([^/]+)/?$$
+      - traefik.http.middlewares.comedor-root-redirect.redirectregex.replacement=https://$${1}/comedor/
+      - traefik.http.middlewares.comedor-root-redirect.redirectregex.permanent=true
     depends_on:
       comedor-db:
         condition: service_healthy
